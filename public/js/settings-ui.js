@@ -157,7 +157,7 @@ async function initializeSettingsPanel(root) {
         await engine.setWebsiteInfoSaving(enabled);
     });
     $("#download-source").addEventListener("click", () => {
-        window.location.assign("/api/download-source");
+        window.location.assign("https://github.com/gixtuh/onix");
     });
 
 
