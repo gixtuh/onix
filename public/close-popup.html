@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Closing tab</title>
+  <script>
+    (() => {
+      const closeTab = () => {
+        try {
+          window.close();
+        } catch {
+          // Some browsers may refuse script-initiated closing. This page is
+          // reached only by the auxiliary tab created for an escaped link.
+        }
+      };
+
+      closeTab();
+      window.addEventListener("DOMContentLoaded", closeTab, { once: true });
+      window.addEventListener("load", closeTab, { once: true });
+    })();
+  </script>
+</head>
+<body></body>
+</html>

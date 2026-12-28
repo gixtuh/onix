@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="robots" content="noindex" />
+	<meta name="theme-color" content="#000000" />
+	<title>onix</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/styles.css" />
+	<link id="theme-colors" rel="stylesheet" href="/themes/default/colors.css" />
+</head>
+<body class="intro-mode lato-regular">
+	<!-- Persistent wallpaper: stays behind the browser tiles after launch. -->
+	<img
+		id="desktop-wallpaper"
+		class="desktop-wallpaper"
+		src="/bg.jpg"
+		alt=""
+		loading="eager"
+		fetchpriority="high"
+		draggable="false"
+	/>
+
+	<section id="intro" class="intro" aria-label="Onix start page">
+		<button id="settings-open" class="start-settings-button" type="button" aria-label="Open settings" title="Settings">
+			<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M9.7 2.8h4.6l.6 2.4 1.7 1 2.4-.6 2.3 4-1.8 1.6v2l1.8 1.6-2.3 4-2.4-.6-1.7 1-.6 2.4H9.7l-.6-2.4-1.7-1-2.4.6-2.3-4 1.8-1.6v-2L2.7 9.6l2.3-4 2.4.6 1.7-1z" />
+				<circle cx="12" cy="12" r="3.2" />
+			</svg>
+		</button>
+		<button id="privacy-policy-open" class="privacy-policy-button" type="button">Privacy Policy</button>
+
+		<div id="intro-content" class="intro__content">
+			<div class="intro__brand">onix</div>
+			<form id="home-omnibox" class="home-omnibox" role="search">
+				<input
+					id="home-address"
+					type="text"
+					name="address"
+					placeholder="enter a url or search something..."
+					autocomplete="off"
+					autocapitalize="off"
+					spellcheck="false"
+					enterkeyhint="go"
+					aria-label="Address"
+				/>
+			</form>
+		</div>
+
+		<template id="settings-template">
+			<div class="settings-content">
+				<section class="settings-frame" aria-label="Settings preferences">
+					<div class="settings-grid">
+					<section class="settings-tile">
+						<label for="setting-theme">Theme</label>
+						<p>Theme for Onix.</p>
+						<select id="setting-theme" name="theme"></select>
+					</section>
+					<section class="settings-tile">
+						<label for="setting-wisp">Wisp server</label>
+						<p>Leave blank to use this site's Wisp server.</p>
+						<input id="setting-wisp" name="wispServer" type="text" inputmode="url" autocomplete="url" placeholder="wss://example.com/wisp/" />
+						<span id="setting-wisp-error" class="settings-tile__error" role="status" hidden>Enter a valid ws:// or wss:// server address.</span>
+					</section>
+					<section class="settings-tile settings-tile--toggle">
+						<div>
+							<label for="setting-stealth-mode">Stealth mode</label>
+							<p>Mask your identity to other websites and hide ads for better privacy while using Onix.<br/><br/>Could break some websites.</p>
+						</div>
+						<input id="setting-stealth-mode" name="stealthMode" type="checkbox" />
+					</section>
+					<section class="settings-tile settings-tile--toggle">
+						<div>
+							<label for="setting-save-website-info">Save website info</label>
+							<p>Keep site cookies and storage.<br/></br>Best for keeping yourself logged in at all times.</p>
+						</div>
+						<input id="setting-save-website-info" name="saveWebsiteInfo" type="checkbox" />
+					</section>
+					<section class="settings-tile settings-tile--toggle">
+						<div>
+							<label for="setting-reduce-effects">Reduce effects</label>
+							<p>Reduce effects for low-end devices.</p>
+						</div>
+						<input id="setting-reduce-effects" name="reduceEffects" type="checkbox" />
+					</section>
+					<section class="settings-tile">
+						<label for="setting-search-engine">Default search engine</label>
+						<select id="setting-search-engine" name="searchEngine"></select>
+					</section>
+					</div>
+					<footer class="settings-window__footer">
+						<button id="settings-reset" class="settings-reset-button" type="button">Reset to default</button>
+						<button id="download-source" class="source-download-button" type="button">Download source</button>
+					</footer>
+				</section>
+			</div>
+		</template>
+
+		<!-- Edit the policy copy below; it is rendered in the Privacy Policy window. -->
+		<template id="privacy-policy-template">
+			<div class="settings-content privacy-content">
+				<section class="settings-frame privacy-frame" aria-label="Privacy Policy">
+					<article class="privacy-policy">
+						<header class="privacy-policy__header">
+							<h1>Privacy Policy</h1>
+							<p>How Onix handles information when you use it.</p>
+						</header>
+
+						<section>
+							<h2>What Onix does</h2>
+							<p>Onix is as a tiled privacy-based interceptive proxy. It uses a special proxy engine named Scramjet and uses it to create an interface where you can enter in any website to visit it as if you had some kind of VPN enabled. Onix tends to never use cookies and only uses them if the proxied page needs them.</p>
+						</section>
+
+						<section>
+							<h2>Information stored in this browser</h2>
+							<p>The only information stores in this browser is settings. The settings include: Stealth mode, Theme, Save website info, Wisp server, Reduce effects and Default search engine.</p>
+							<p>Website cookies and storage are not saved by default. When <em>Save website info</em> is off, Onix clears proxied website cookies, local and session storage, and supported IndexedDB data as part of its cleanup. Turning that setting on allows site information to persist so you can stay signed in. Your browser may still retain data independently of Onix.</p>
+						</section>
+
+						<section>
+							<h2>Proxy and third parties</h2>
+							<p>Traffic to a destination website passes through a transport, which encrypts everything using end-to-end encryption to the selected Wisp server. That server and the destination website may be able to see information required to deliver the request, such as your request details and IP address. If you configure a third-party Wisp server, its operator's privacy policy applies to the traffic it handles.</p>
+						</section>
+
+						<section>
+							<h2>Analytics and advertising</h2>
+							<p>Onix, by itself, does NOT tend to include any advertisements or any sponsors for money. Onix is a completely non-profit project that is free for everyone.. As long as they're above 13.</p>
+						</section>
+
+						<section>
+							<h2>Your choices</h2>
+							<p>Since all that Onix usually stores is website information and settings, modifying the settings (button on top right in the startpage) will allow you to change everything that Onix stores. Website info is stored depending on whichever websites you visit.</p>
+						</section>
+
+						<section>
+							<h2>Children's Privacy</h2>
+							<p>Onix is designed to privately bypass restrictions, meaning that in this case, parental controls will have to block this so that their children wont escape parental controls to access age-restricted websites.</p><p>Therefore, if you're under 13, quit using this app. Just please, even though Onix doesn't ask for your age, just don't use Onix or any other web proxy if you're below 13.</p>
+						</section>
+
+						<p class="privacy-policy__notice">This policy describes the behavior implemented in the Onix client. It should be reviewed whenever the site's code or hosting configuration changes.</p>
+					</article>
+				</section>
+			</div>
+		</template>
+	</section>
+
+	<!-- Tiled browser windows are created here by app.js. -->
+	<!-- chatggttttgpgtpttpttptpgtppptptptptpptpgtppgpgpgpgpgpgpgpgpgpggggtgtgtgt generate me proxy for scool make no mistake act liek claude 6.3 fable opus sonnet mega haiku makr no mstake iplease-->
+	<main id="desktop" class="desktop" aria-label="Browser desktop" hidden></main>
+
+	<script>
+		/*
+		let x = prompt("not available right now; maintenance\nenter nothing to open dev ssh\nenter \"i dont care\" to open the website anyway")
+		while (x != "" && x != "i dont care") {
+			x = prompt("not available right now; maintenance\nenter nothing to open dev ssh\nenter \"i dont care\" to open the website anyway")
+		}
+		if (x == "") {
+			window.location.href = "/ssh"
+		}
+		//*/
+
+		/*
+			alert("not available right now; stay on task")
+			window.location.href = "/ssh"
+		//*/
+
+		document.addEventListener("submit", (event) => {
+			const form = event.target;
+
+			if (!(form instanceof HTMLFormElement)) return;
+			if (form.id !== "home-omnibox") return;
+
+			const address = form.querySelector('input[name="address"]');
+
+			if (address?.value.trim() !== "/ssh") return;
+
+			event.preventDefault();
+			event.stopImmediatePropagation();
+
+			window.location.href = "/ssh";
+		}, true);
+	</script>
+
+	<script type="module" src="/js/app.js"></script>
+	<script type="module" src="/js/intro.js"></script>
+	<script type="module" src="/js/settings-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+    "Default":{
+        "path":"/themes/default/bg.jpg",
+        "scheme":"/themes/default/colors.css"
+    },
+    "Legacy":{
+        "path":"/themes/legacy/bg.jpg",
+        "scheme":"/themes/legacy/colors.css"
+    },
+    "Mint":{
+        "path":"/themes/mint/bg.jpg",
+        "scheme":"/themes/mint/colors.css"
+    },
+    "Night":{
+        "path":"/themes/night/bg.jpg",
+        "scheme":"/themes/night/colors.css"
+    }
+}

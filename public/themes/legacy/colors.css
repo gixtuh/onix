@@ -1,0 +1,14 @@
+:root {
+	color-scheme: light;
+
+	--bg: #ff9340;          /* defines glow and background solid color */
+	--fg: #2c190f;          /* defines text color for certain windows */
+	--muted: #74452c;       /* defines window title text color */
+	--primary: #f08e43;     /* defines inactive elements and tab toolbar & default background color */
+	--accent: #f29955;      /* defines active element color and tab toolbar buttons & omnibar */
+	--glow: #ffb36e;        /* defines colors for an unused element. Defining this is optional */
+	--line: #d97837;        /* defines active checkbox colors */
+	--ink: #2c190f;         /* defines text color for the rest of the label elements on screen */
+	--panel: #f08e43;       /* defines certain window colors and window upper bar */
+	--light: #fff1e5;       /* defines startpage title color and certain element outlines */
+}
